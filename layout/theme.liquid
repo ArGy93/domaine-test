@@ -33,6 +33,17 @@
     {% endif %}
 
     {{ content_for_header }}
+
+    {% if request.host contains 'localhost' %}
+      <script
+        type="module"
+        src="http://localhost:3000/src/main.js"
+      ></script>
+      <link rel="stylesheet" href="http://localhost:3000/src/main.css">
+    {% else %}
+      {{ 'main.bundle.js' | asset_url | script_tag }}
+      {{ 'main.bundle.css' | asset_url | stylesheet_tag }}
+    {% endif %}
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">

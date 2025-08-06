@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-custom-black: #111111;
+	--color-custom-gray: #e8e8e8;
+	--color-custom-orange: #ff6633;
+	--color-custom-green: #006600;
+	--color-custom-blue: #00639c;
+	--color-custom-yellow: #fce78d;
+	--color-custom-pink: #ffccff;
+	--color-custom-navy: #19264b;
+	--color-custom-red: #ff0000;
+	--color-custom-link: #0a4874;
+}
+
+.custom-card {
+	@apply flex flex-col gap-2;
+}
+
+.custom-card__image {
+	@apply h-[190px] md:h-[230px] xl:h-[355px] p-3 md:p-5 overflow-hidden;
+	@apply relative w-full border border-custom-gray rounded-lg;
+}
+
+.custom-card__image img {
+	@apply w-full h-full object-contain object-center;
+}
+
+.custom-card__image--badge {
+	@apply absolute top-3 md:top-5 left-3 md:left-5 px-1 md:px-2 p-0.5 md:py-1;
+	@apply border rounded-3xl bg-white text-custom-red text-[10px] md:text-xs;
+}
+
+.custom-card__body {
+	@apply flex flex-col text-left;
+}
+
+.custom-card__variants {
+	@apply flex items-center gap-2 mt-2 md:mt-4 mb-2 md:mb-4;
+}
+
+.custom-card__variants--item {
+	@apply block relative w-5 h-5 rounded-full cursor-pointer transition-colors duration-200;
+}
+
+.custom-card__variants--item[data-color='blue'] {
+	@apply bg-custom-blue;
+}
+
+.custom-card__variants--item[data-color='green'] {
+	@apply bg-custom-green;
+}
+
+.custom-card__variants--item[data-color='orange'] {
+	@apply bg-custom-orange;
+}
+
+.custom-card__variants--item[data-color='yellow'] {
+	@apply bg-custom-yellow;
+}
+
+.custom-card__variants--item[data-color='pink'] {
+	@apply bg-custom-pink;
+}
+
+.custom-card__variants--item[data-color='navy'] {
+	@apply bg-custom-navy;
+}
+
+.custom-card__variants--item.is-active {
+	@apply after:content-[''] after:absolute after:w-6 after:h-6;
+	@apply after:top-1/2 after:translate-y-[-50%];
+	@apply after:left-1/2 after:translate-x-[-50%];
+	@apply after:border after:rounded-full after:border-custom-link;
+}
+
+.custom-card__description {
+	@apply mb-1 md:mb-1.5 text-sm text-custom-black;
+}
+
+.custom-card__title {
+	@apply mb-1 md:mb-1.5 font-medium text-base text-custom-link hover:underline;
+}
+
+.custom-card__price {
+	@apply flex items-center gap-2 text-sm;
+}
+
+.custom-card__price--compare {
+	@apply line-through text-sm text-custom-black;
+}
+
+.custom-card__price--current {
+	@apply text-sm text-custom-red;
+}
